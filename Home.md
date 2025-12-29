@@ -40,6 +40,6 @@ Ajoutez la dépendance suivante dans votre `pom.xml` :
 
 Ajoutez cette ligne dans votre fichier build.gradle :
 
-```grovy
+```groovy
 implementation 'io.github.razacki:pi-spi-admin-client:1.0.0'
 ```
