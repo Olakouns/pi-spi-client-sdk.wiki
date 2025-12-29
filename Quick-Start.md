@@ -88,4 +88,4 @@ System.out.println("Total des comptes : " + filterPagedResponse.getMeta().getTot
 
 ---
 
-**Prochaine étape :** [Découvrez les configurations de sécurité avancées](_Configuration)
+**Prochaine étape :** [Découvrez les configurations de sécurité avancées](https://github.com/Olakouns/pi-spi-client-sdk/wiki/Configuration)
