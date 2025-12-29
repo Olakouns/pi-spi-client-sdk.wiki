@@ -128,7 +128,12 @@ Voici la correspondance entre les méthodes du SDK et les opérateurs générés
 | `.lt(key, val)` | `[lt]` | inférieur à |
 | `.lte(key, val)`| `[lte]`| inférieur ou égal à |
 | `.in(key, List)`| `[in]` | dans la liste |
-
+| `.contains(key, val)`| `[contains]` | contient la valeur |
+| `.notContains(key, val)`| `[notContains]` | ne contient pas |
+| `.beginsWith(key, val)`| `[beginsWith]` | commence par |
+| `.endsWith(key, val)`| `[endsWith]` | finit par |
+| `.exists(key, val)`| `[exists]` | existe |
+| `.between(key, min, max)` | `[gte]` + `[lte]` | **Plage de valeurs (Intervalle inclusif)** |
 
 
 ### 🔗 Combinaison de critères
@@ -145,6 +150,33 @@ piSpi.api().comptes().query()
     .sortDesc("solde")
     .execute();
 
+```
+
+### 🛠️ Personnalisation et Cas spécifiques
+
+Si vous avez besoin de sortir des sentiers battus ou d'ajouter des paramètres bruts, le SDK propose deux méthodes de bas niveau :
+
+#### 1. L'opérateur personnalisé : `.custom()`
+Si l'API introduit un nouvel opérateur non supporté nativement par le SDK, vous pouvez l'utiliser directement.
+
+```java
+// Génère : URL?date[calendar]=2025-W12
+piSpi.api().comptes().query()
+    .filter(f -> f.custom("date", "calendar", "2025-W12")) // date[calendar]=2025-W12
+    .execute();
+```
+
+#### 2. Le paramètre brut : .where()
+Cette méthode permet d'ajouter un paramètre de requête sans opérateur automatique. Elle est idéale pour les paramètres de filtrage simples qui ne suivent pas la convention [op].
+
+```java
+// Génère : URL?statut=ACTIVE&ignoreCache=true
+piSpi.api().comptes().query()
+    .filter(f -> f
+        .where("statut", "ACTIVE")
+        .where("ignoreCache", true)
+    )
+    .execute();
 ```
 
 > ⚠️ **Note technique** : Le SDK s'occupe automatiquement de l'URL-Encoding des caractères spéciaux comme les crochets `[` et `]`.
