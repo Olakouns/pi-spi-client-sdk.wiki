@@ -121,14 +121,15 @@ Voici la correspondance entre les méthodes du SDK et les opérateurs générés
 
 | Méthode Java | Opérateur URL | Usage |
 | --- | --- | --- |
-| `.eq(key, val)` | `[eq]` | Égalité exacte |
-| `.neq(key, val)` | `[neq]` | Différent de |
-| `.contains(key, val)` | `[contains]` | Recherche partielle |
-| `.gt(key, val)` | `[gt]` | Supérieur à |
-| `.gte(key, val)` | `[gte]` | Supérieur ou égal |
-| `.lt(key, val)` | `[lt]` | Inférieur à |
-| `.lte(key, val)` | `[lte]` | Inférieur ou égal |
-| `.in(key, List)` | `[in]` | Présent dans la liste |
+| `.eq(key, val)` | `[eq]` | égal à |
+| `.ne(key, val)` | `[ne]` | différent de |
+| `.gt(key, val)` | `[gt]` | supérieur à |
+| `.gte(key, val)`| `[gte]`| supérieur ou égal à |
+| `.lt(key, val)` | `[lt]` | inférieur à |
+| `.lte(key, val)`| `[lte]`| inférieur ou égal à |
+| `.in(key, List)`| `[in]` | dans la liste |
+
+
 
 ### 🔗 Combinaison de critères
 
