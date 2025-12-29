@@ -40,8 +40,8 @@ DemandesPaiementsRepresentation rtp = DemandesPaiementsRepresentation.builder()
 // 2. Envoi de la demande
 DemandesPaiementsRepresentation response = piSpi
         .api()
-        .demandesPaiements().
-        create(rtp);
+        .demandesPaiements()
+        .create(rtp);
 
 System.out.println("Demande envoyée ! Statut : " + reponse.getStatut());
 ```
