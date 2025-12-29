@@ -166,7 +166,7 @@ piSpi.api().comptes().query()
     .execute();
 ```
 
-#### 2. Le paramètre brut : .where()
+#### 2. Le paramètre brut : `.where()`
 Cette méthode permet d'ajouter un paramètre de requête sans opérateur automatique. Elle est idéale pour les paramètres de filtrage simples qui ne suivent pas la convention [op].
 
 ```java
