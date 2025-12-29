@@ -79,3 +79,13 @@ PagedResponse<CompteRepresentation> filterPagedResponse = piSpi.api()
 
 System.out.println("Total des comptes : " + filterPagedResponse.getMeta().getTotal());
 ```
+
+### 💡 À savoir absolument
+
+* **🏢 Gestion des Instances** : Le `PiSpiClient` gère son propre pool de connexions HTTP. Pour des performances optimales et une gestion efficace des ressources, créez une **instance unique (Singleton)** pour toute votre application.
+* **💰 Précision financière** : N'utilisez jamais `Double` ou `Float` pour les montants. Le SDK impose l'usage de **`BigDecimal`** pour garantir l'intégrité des calculs monétaires et éviter toute perte de précision.
+* **🛡️ Validation stricte** : Le Builder sécurise vos appels. Si des paramètres obligatoires comme `serverUrl` ou `clientId` sont manquants, une `IllegalStateException` sera levée immédiatement au moment du `.build()`, vous évitant des erreurs difficiles à débugger au runtime.
+
+---
+
+**Prochaine étape :** [Découvrez les configurations de sécurité avancées](_Configuration)
