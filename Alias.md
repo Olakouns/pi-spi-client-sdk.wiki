@@ -1,4 +1,4 @@
-# 🏦 Alias
+# Alias
 Cette section détaille comment utiliser le SDK pour interroger les informations relatives aux [alias](https://developer.pispi.bceao.int/api-business/alias).
 
 ### 1. Accès au module des alias
