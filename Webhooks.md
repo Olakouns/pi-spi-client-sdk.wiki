@@ -1,5 +1,5 @@
 # Gestion des webhooks
-Les clients business peuvent configurer des webhooks pour recevoir des notifications lorsque des opérations sont effectuées sur leurs comptes.
+Les clients business peuvent configurer des [webhooks](https://developer.pispi.bceao.int/api-business/notification) pour recevoir des notifications lorsque des opérations sont effectuées sur leurs comptes.
 
 ### 1. Accès au module Webhook
 Le point d'entrée se fait directement depuis l'instance principale du client.
