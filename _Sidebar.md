@@ -23,4 +23,3 @@
 ### 📚 Références
 * [Codes d'Erreurs & Statuts](Codes-Erreurs)
 * [FAQ](FAQ)
-* [Spécification API (Swagger) 🔗](URL)
