@@ -55,12 +55,12 @@ Pour un tri simple et lisible, utilisez les méthodes dédiées :
 ```java
 // Tri Ascendant sur le statut
 piSpi.api().comptes().query()
-    .filter(f -> f.sortAsc("statut"))
+    .sortAsc("statut")
     .execute();
 
 // Tri Descendant sur le statut
 piSpi.api().comptes().query()
-    .filter(f -> f.sortDesc("statut"))
+    .sortDesc("statut")
     .execute();
 ```
 
@@ -70,7 +70,7 @@ Utile si l'ordre de tri est stocké dans une variable (ex: true pour Asc, false 
 boolean isAscending = true;
 
 piSpi.api().comptes().query()
-    .filter(f -> f.sort("statut", isAscending))
+    .sort("statut", isAscending)
     .execute();
 ```
 
