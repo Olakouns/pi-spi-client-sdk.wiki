@@ -1,4 +1,3 @@
-# Gestion des webhooks
 Les clients business peuvent configurer des [webhooks](https://developer.pispi.bceao.int/api-business/notification) pour recevoir des notifications lorsque des opérations sont effectuées sur leurs comptes.
 
 ### 1. Accès au module Webhook
@@ -9,6 +8,7 @@ WebhookResourceWrapper webhookApi = piSpi.api().webhooks();
 
 ### 2. Lister les webhooks
 ```java
+// Exemple
 PagedResponse<WebhookRepresentation> responseWebhook = webhookApi.list("1", 5);
 PagedResponse<WebhookRepresentation> responseWebhook2 = webhookApi.query()
     .page("1")
@@ -19,6 +19,7 @@ PagedResponse<WebhookRepresentation> responseWebhook2 = webhookApi.query()
 ### 3. Créer un lien de rappel
 
 ```java
+// Exemple
 // Callback URL par événement et alias
 WebhookRepresentation createWebhookResponse = webhookApi.create(
     WebhookRequest.builder()
@@ -63,12 +64,14 @@ WebhookRepresentation createWebhookResponse = webhookApi.create(
 ### 4. Recuperer un webhook
 
 ```java
+// Exemple
 WebhookRepresentation webhookDetails = webhookApi.findById("12345-7785-zrr5r5v-rf5v5f-r5ffc55a"); // {id}
 ```
 
 ### 5. Modifier un Webhook
 
 ```java
+// Exemple
 //  Modifier uniquement l'URL de callback
 WebhookRepresentation updateWebhook = webhookApi.update(
         "12345-7785-zrr5r5v-rf5v5f-r5ffc55a", // {id} du webhook à mettre à jour
@@ -103,12 +106,14 @@ WebhookRepresentation updateWebhook = webhookApi.update(
 ### 6. Supprimer un Webhook
 
 ```java
+// Exemple
 webhookApi.delete("12345-7785-zrr5r5v-rf5v5f-r5ffc55a");
 ```
 
 ### 7. Renouveler le secret d'un webhook
 
 ```java
+// Exemple
 WebhookRepresentation renewedSecret = webhookApi.renewSecret(
         "12345-7785-zrr5r5v-rf5v5f-r5ffc55a", // {id} du webhook
         OffsetDateTime.now().plusMonths(6) // Nouvelle date d'expiration du secret
