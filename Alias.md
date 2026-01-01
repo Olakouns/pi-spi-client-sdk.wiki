@@ -12,6 +12,7 @@ AliasResourceWrapper aliasApi = piSpi.api()
 
 ### 2. Lister les alias
 ```java
+// Exemple
 PagedResponse<AliasRepresentation> responseV1 = aliasApi.list("0", 5);
 
 PagedResponse<AliasRepresentation> responseV2 = aliasApi.query()
@@ -22,6 +23,7 @@ PagedResponse<AliasRepresentation> responseV2 = aliasApi.query()
 
 ### 3. Créer un alias
 ```java
+// Exemple
 AliasRepresentation createAliasResponse = aliasApi.create(AliasType.MCOD);
 
 AliasRepresentation createAliasResponse2 = aliasApi.create(AliasType.SHID);
@@ -29,5 +31,6 @@ AliasRepresentation createAliasResponse2 = aliasApi.create(AliasType.SHID);
 
 ### 4. Supprimer un alias
 ```java
+// Exemple
 aliasApi.delete("cle"); // {cle}
 ```
