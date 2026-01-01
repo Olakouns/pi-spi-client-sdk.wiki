@@ -1,4 +1,3 @@
-# Demandes de paiement en masse
 Le module `paiementsGroupes()` permet d'envoyer plusieurs demandes de paiement en une seule action. Voir la documentation de [l'API](https://developer.pispi.bceao.int/api-business/demandesdepaiementenmasse)
 
 ### 1. Accès au module
@@ -11,6 +10,7 @@ DemandePaiementGroupeResourceWrapper batchApi = piSpi.api().demandesPaiementsGro
 Ce point de terminaison permet au client business d'envoyer plusieurs demandes de paiement à la fois. Pour effectuer une demande de paiement en masse, vous devez soumettre un objet `DemandePaiementGroupeRequest`. Cet objet agit comme une enveloppe (un conteneur) qui regroupe les métadonnées de l'opération et la liste des transactions à effectuer.
 
 ```java
+// Exemple
 DemandePaiementGroupeRequest batchRequest =  DemandePaiementGroupeRequest.builder()
     .instructionId("FACTURES-2025-01-1")
     .payeAlias("8b1b2499-3e50-435b-b757-ac7a83d8aa7f")
@@ -42,6 +42,7 @@ batchApi.create(batchRequest);
 Ce point de terminaison permet de consulter les détails d'une demande de paiement en masse.
 
 ```java
+// Exemple
 PaiementGroupeRepresentation response = batchApi.findById("RTP-MASSE-2025-01");
 // response.getStatut()
 // response.getTransactionsTotal()
@@ -52,6 +53,7 @@ PaiementGroupeRepresentation response = batchApi.findById("RTP-MASSE-2025-01");
 Ce point de terminaison permet de confirmer ou d'annuler une demande de paiement en masse créée avec confirmation: true.
 
 ```java
+// Exemple
 PaiementGroupeRepresentation response = batchApi.confirm("RTP-MASSE-2025-01", true);
 ```
 
