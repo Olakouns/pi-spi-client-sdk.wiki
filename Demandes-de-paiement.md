@@ -69,6 +69,25 @@ DemandesPaiementsRepresentation createDemandePaiement = demandesPaiementsApi.cre
                 .build()
 );
 
+//Paiement en ligne avec débit différé (BNPL e-commerce)
+DemandesPaiementsRepresentation createDemandePaiement = demandesPaiementsApi.create(
+    DemandesPaiementsRepresentation.builder()
+        .categorie(PaiementCategory.CODE_521)
+        .txId("RTP-2023-007")
+        .confirmation(false)
+        .payeurAlias("9b1b3499-3e50-435b-b757-ac7a83d8aa96")
+        .payeAlias("9b1b2499-3e50-435b-b757-ac7a83d8aa8c")
+        .montant(BigDecimal.valueOf(100000))
+        .debitDiffere(true)
+        .remise(RemiseRepresentation.builder()
+                .montant(BigDecimal.valueOf(1000))
+                .build()
+        )
+        .refDocType(RefDocType.PUOR)
+        .refDocNumero("WEB-2023-789")
+        .build()
+);
+
 // etc.
 ```
 Consulter la documentation [API](https://developer.pispi.bceao.int/api-business/demandePaiementCreer) pour les autres types d'options;
