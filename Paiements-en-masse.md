@@ -1,4 +1,3 @@
-# Paiements en masse
 Un paiement en masse est un ensemble de paiements qui sont liés entre eux par un identifiant unique (instructionId). Le paiement en masse peut être relancé en cas d'échec de paiement.
 
 ### 1. Accès au module
@@ -11,6 +10,7 @@ PaiementGroupeResourceWrapper bulkApi = piSpi.api().paiementsGroupes();
 Ce point de terminaison permet au client d'envoyer des paiements en masse.
 
 ```java
+// Exemple
 // Paiement en masse de salaires avec confirmation
 PaiementGroupeRequest batchRequest = PaiementGroupeRequest.builder()
         .instructionId("SALAIRES-2025-01-1")
@@ -69,6 +69,7 @@ bulkApi.create(batchRequest2);
 Ce point de terminaison permet de consulter les détails d'un paiement en masse.
 
 ```java
+// Exemple
 PaiementGroupeRepresentation response = bulkApi.findById("SALAIRES-2025-01");
 //response.getTransactionsTotal();
 //response.getStatut();
@@ -81,6 +82,7 @@ PaiementGroupeRepresentation response = bulkApi.findById("SALAIRES-2025-01");
 Ce point de terminaison permet de confirmer ou d'annuler un paiement en masse créé avec `confirmation: true`.
 
 ```java
+// Exemple
 PaiementGroupeRepresentation confirmResponse = bulkApi.confirm("SALAIRES-2025-01-1", true);
 ```
 
