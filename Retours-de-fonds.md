@@ -11,5 +11,6 @@ PaiementResourceWrapper paiementApi = piSpi.api().paiements();
 Ce point de terminaison permet au business de retourner les fonds d'un paiement reçu.
 
 ```java
+// Exemple
 PaiementRepresentation response = paiementApi.returnFunds("ESNB00120230221103000KXvozkpNvhUk9e");
 ```
