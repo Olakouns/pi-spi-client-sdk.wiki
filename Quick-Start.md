@@ -69,10 +69,10 @@ PagedResponse<CompteRepresentation> filterPagedResponse = piSpi.api()
             filterBuilder
                     .contains("numero", "CIC23442") // numero[contains]=CIC23442
                     .eq("type", CompteType.CACC) // type[eq]=CACC
-                    .sortAsc("statut"); // sort=statut
         })
         .page("0")
         .size(20)
+        .sortAsc("statut") // sort=statut
         .execute();
 
 System.out.println("Total des comptes : " + filterPagedResponse.getMeta().getTotal());
