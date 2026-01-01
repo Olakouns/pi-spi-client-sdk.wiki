@@ -1,4 +1,3 @@
-# Demandes de Paiement
 Une [demande de paiement](https://developer.pispi.bceao.int/api-business/demandesdepaiement) est une demande adressée à une personne ou à une entité pour solliciter le règlement d'un achat, d'un service rendu, d'une dette ou de toute autre obligation financière.
 
 ### 1. Accès au module
@@ -14,6 +13,7 @@ DemandesPaiementsResourceWrapper demandesPaiementsApi = piSpi.api().demandesPaie
 Ce point de terminaison permet de lister les demandes de paiements effectuées par le client.
 
 ```java
+// Exemple
 PagedResponse<DemandesPaiementsRepresentation> response = demandesPaiementsApi.list("0", 10);
 
 PagedResponse<DemandesPaiementsRepresentation> response1 = demandesPaiementsApi.query()
@@ -31,6 +31,7 @@ PagedResponse<DemandesPaiementsRepresentation> response1 = demandesPaiementsApi.
 Ce point de terminaison permet d'envoyer une demande de paiement.
 
 ```java
+// Exemple
 // Confirmation requise
 DemandesPaiementsRepresentation createDemandePaiement = demandesPaiementsApi.create(
         DemandesPaiementsRepresentation.builder()
@@ -97,6 +98,7 @@ Consulter la documentation [API](https://developer.pispi.bceao.int/api-business/
 Cet point de terminaison permet de consulter les details d'une demande de paiement.
 
 ```java
+// Exemple
 DemandesPaiementsRepresentation demandeDetails = demandesPaiementsApi.findById("23552722"); // {txId} de la demande
 ```
 
@@ -104,6 +106,7 @@ DemandesPaiementsRepresentation demandeDetails = demandesPaiementsApi.findById("
 Ce point de terminaison permet d'envoyer la confirmation de l'envoi d'une demande de paiement.
 
 ```java
+// Exemple
 DemandesPaiementsRepresentation response = demandesPaiementsApi.confirm(
         "23511722", // {txId} de la demande
         true // décision de confirmation
