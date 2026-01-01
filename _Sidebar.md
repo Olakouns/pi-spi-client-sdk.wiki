@@ -21,5 +21,5 @@
 
 
 ### 📚 Références
-* [Codes d'Erreurs & Statuts](Codes-Erreurs)
+* [Gestion des Exceptions](Codes-Erreurs)
 * [FAQ](FAQ)
