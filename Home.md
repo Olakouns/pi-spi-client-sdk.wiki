@@ -30,7 +30,7 @@ Ajoutez la dépendance suivante dans votre `pom.xml` :
 
 ```xml
 <dependency>
-    <groupId>io.github.razacki</groupId>
+    <groupId>io.github.olakouns</groupId>
     <artifactId>pi-spi-admin-client</artifactId>
     <version>1.0.0</version>
 </dependency>
@@ -42,6 +42,6 @@ Ajoutez cette ligne dans votre fichier build.gradle :
 
 ```gradle
 dependencies {
-  implementation 'io.github.razacki:pi-spi-admin-client:1.0.0'
+  implementation 'io.github.olakouns:pi-spi-admin-client:1.0.0'
 }
 ```
