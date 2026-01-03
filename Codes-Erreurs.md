@@ -1,4 +1,4 @@
-Le SDK PI-SPI centralise toutes les erreurs de l'API dans une exception unique et riche : **`PiSpiApiException`**. Cette exception contient un objet détaillé permettant de comprendre précisément pourquoi une requête a échoué.
+a. Le SDK PI-SPI centralise toutes les erreurs de l'API dans une exception unique et riche : **`PiSpiApiException`**. Cette exception contient un objet détaillé permettant de comprendre précisément pourquoi une requête a échoué.
 
 ### 1. Structure de l'Exception
 L'exception `PiSpiApiException` vous donne accès à l'objet `ApiErrorResponse` :
@@ -43,3 +43,16 @@ invalid-params | (Optionnel) Une liste des champs du formulaire/JSON qui ont éc
 
 ### 4. Conseil pour la Production
 Ne vous contentez pas d'afficher `e.getMessage()`. Utilisez toujours `error.getDetail()` pour donner une information pertinente à vos utilisateurs finaux.
+
+b. Erreurs de validation locale `(PiSpiException)`
+
+Si vous oubliez un paramètre obligatoire lors d'un appel de méthode, le SDK lèvera une `PiSpiException`. Contrairement à l'exception API, celle-ci est levée avant que la requête ne quitte votre application.
+
+```java
+try {
+    
+    piSpi.api().comptes().findByNumero(null); 
+} catch (PiSpiException e) {
+    System.err.println("Erreur de configuration : " + e.getMessage());
+}
+```
