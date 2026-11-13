@@ -1,4 +1,4 @@
-# QR Code PI-SPI
+# QR Code
 
 Depuis la version **1.0.1**, le SDK génère et valide le [QR Code interopérable PI-SPI](https://developer.pispi.bceao.int/guides/qr-overview) défini par la BCEAO (format EMV, TLV + CRC16). Toute la logique est locale (`io.github.olakouns.qrcode`, module `core`) : aucun appel réseau n'est effectué pour construire ou lire un QR code.
 
