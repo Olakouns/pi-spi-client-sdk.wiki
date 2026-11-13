@@ -11,7 +11,7 @@
 * [Comptes](comptes)
 * [Alias](Alias)
 * [Enrôlement](Enrolement)
-* [QR Code](QR-Code)
+* [QR Code](QR-Code-PI‐SPI)
 * [Gestion des webhooks](Webhooks)
 * [Demandes de paiement](Demandes-de-paiement)
 * [Demandes de paiement en masse](Demandes-de-paiement-en-masse)
